@@ -116,7 +116,16 @@ export function requireHumanApproval({ confirmed, action }) {
 // ---------------------------------------------------------------------------
 
 export function daysBetween(a, b) {
-  return Math.floor((new Date(b) - new Date(a)) / (1000 * 60 * 60 * 24));
+  // Calendar-day difference, comparing UTC dates: a date-only due date
+  // like "2026-11-28" must read as 2 days before 2026-11-30 whatever
+  // the time of day is. Flooring the raw millisecond difference
+  // over-counts overdue days — -2.05 days floors to -3, so an issue
+  // 2 days overdue was reported as "Overdue by 3 day(s)".
+  const day = (d) => {
+    const t = new Date(d);
+    return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+  };
+  return Math.round((day(b) - day(a)) / (1000 * 60 * 60 * 24));
 }
 
 function addFactor(factors, points, reason) {
