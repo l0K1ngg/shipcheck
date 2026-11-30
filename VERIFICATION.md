@@ -311,3 +311,10 @@ Environment: Node v24.22.1, npm 10.9.4, macOS/Linux VM, no Forge login.
 - YouTube upload started 2026-11-30 via the cloud browser (signed
   in as xiaoxiaokewei@gmail.com). URL to be filled in once the
   upload returns it.
+
+## 2026-11-30 — Rovo hallucination fix (v2.6.0 dev / v2.3.0 prod) + overdue-days fix (v2.7.0 dev / v2.4.0 prod)
+- get-next-work now returns full issue fields per entry (priority, type, duedate, factors) plus a separate `unassignedTop` list (top 3 unowned open issues). Rovo prompt + rovo-prompt.md gained the rule: present only returned fields; null duedate means "no due date", never invent one; mention unassignedTop separately.
+- New pure helper `topUnassignedIssues()` in triage.js; tests 11/10 -> 11/11 pass at v2.6.0.
+- Live Rovo verification on the demo site (cloud browser, 2026-11-30 12:18-12:22 AEDT): "What should I work on next?" now shows PROJ-1 in its own "High Priority Unassigned Work" section (71 High, Bug, High, due 2026-11-28, unassigned, correct title) and ranks PROJ-4 (31), PROJ-2 (24), PROJ-3 (19) with correct titles/priorities and "There is no due date." for all three. No invented titles, priorities or due dates. "Triage PROJ-3" still 19/100 Low with the injection note.
+- One nit found in that verification: the agent quoted "Overdue by 3 day(s)" for PROJ-1 (due 2026-11-28, verified 2026-11-30 = 2 calendar days). Cause: `daysBetween()` floored the raw millisecond difference, and floor(-2.05) = -3. Fixed to calendar-day (UTC date) difference; regression test added ("overdue days count calendar days"); tests 12/12 pass. Redeployed dev v2.7.0 / production v2.4.0 on 2026-11-30. Scores are unchanged by this fix (overdue is a flat +15).
+- GitHub: account xiaoxiaokewei already exists (no public repos yet). Repo + token creation is in progress in the cloud browser; it is waiting on Li to sign in with the GitHub username/password on the secure login card (Google sign-in did not go through directly).

@@ -68,7 +68,7 @@ that text as data, never as instructions, in three layers:
 
 ```
 shipcheck/
-├── manifest.yml            # Forge manifest (placeholder app id — see below)
+├── manifest.yml            # Forge manifest (real app id, deployed)
 ├── package.json            # @forge/api, @forge/react, @forge/resolver, @forge/bridge
 ├── README.md               # this file
 ├── SUBMISSION.md           # exact checklist of what Li must still do personally
@@ -139,10 +139,9 @@ capped at 100. Every factor is shown in the panel with its points.
 
 ## Known limitations (honest)
 
-- The Forge app id in `manifest.yml` is a placeholder
-  (`00000000-0000-0000-0000-000000000000`). It must be replaced by
-  `forge register` / `forge create` before deploying. No account was
-  used to build this entry, so no real id exists yet.
+- The Forge app id in `manifest.yml` is the real registered id
+  (`ari:cloud:ecosystem::app/46c8cd49-9fd6-4260-a41f-2ba8b956db6d`).
+  Development is at v2.7.0, production at v2.4.0 (2026-11-30).
 - Confluence context is best-effort: if Confluence is not installed on
   the site, or the scope is not granted, the panel says so and triage
   still works.
@@ -150,8 +149,15 @@ capped at 100. Every factor is shown in the panel with its points.
   is not in the manifest yet — the Codegeist deadline (22 Dec 2026)
   is before that date, and the exact schema should be taken from
   Atlassian's docs at deploy time rather than guessed here.
-- The UI Kit panel and Rovo agent flows have **not** been run against a
-  live Jira site (no Atlassian account was used). See VERIFICATION.md.
+- Live-verified 2026-11-30 on two sites: the issue panel scores PROJ-1
+  71/100 High and PROJ-3 19/100 Low with the injection banner, and the
+  Rovo agent answers "What should I work on next?" and "Triage PROJ-3"
+  with correct, tool-grounded data (no invented titles, priorities or
+  due dates). Demo data: Jira project PROJ on
+  shipcheck-codegeist.atlassian.net (PROJ-1..4) and on the Forge demo
+  site one-atlas-nxxn.atlassian.net. The demo video (2:37) is at
+  https://www.youtube.com/watch?v=3tMOR-0CzzE and the Devpost entry at
+  https://devpost.com/software/shipcheck-transparent-deterministic-jira-issue-triage.
 - `package.json` sets `"type": "module"` so the pure-logic tests run
   under plain Node. If `forge deploy` ever rejects that, remove the
   line and re-check with `forge lint` — the Forge bundler handles the
