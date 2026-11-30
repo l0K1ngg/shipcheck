@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import ForgeReconciler, {
   Text,
   Heading,
@@ -23,6 +23,14 @@ function App() {
     '';
   const [issueKey, setIssueKey] = useState(contextKey);
   const [projectKey, setProjectKey] = useState('');
+  // The product context can arrive after the first render, so the field
+  // starts empty (placeholder PROJ-123) and the buttons stay disabled
+  // until a key is typed — the panel looked broken on the web client.
+  // Sync the key in once the context provides it; never overwrite
+  // something the user already typed.
+  useEffect(() => {
+    if (contextKey && !issueKey) setIssueKey(contextKey);
+  }, [contextKey]);
   const [triage, setTriage] = useState(null);
   const [nextWork, setNextWork] = useState(null);
   const [draft, setDraft] = useState(null);
